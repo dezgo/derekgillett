@@ -17,6 +17,7 @@ def index():
         settings=site_data["settings"],
         links=site_data["social_links"],
         projects=site_data["projects"],
+        earlier_projects=site_data.get("earlier_projects", []),
     )
 
 

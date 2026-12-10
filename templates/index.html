@@ -236,6 +236,48 @@
             letter-spacing: 0.02em;
         }
 
+        .earlier {
+            padding: 0 0 100px;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .earlier-intro {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin: -20px 0 28px;
+        }
+
+        .earlier-list {
+            list-style: none;
+            border-top: 1px solid var(--border-card);
+        }
+
+        .earlier-item {
+            padding: 14px 4px;
+            border-bottom: 1px solid var(--border-card);
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .earlier-name {
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-right: 6px;
+        }
+
+        a.earlier-name {
+            text-decoration: none;
+            border-bottom: 1px solid var(--text-muted);
+        }
+
+        a.earlier-name:hover {
+            color: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+
         .footer {
             text-align: center;
             padding: 40px 0;
@@ -311,6 +353,21 @@
                 {% endfor %}
             </div>
         </section>
+
+        {% if earlier_projects %}
+        <section class="earlier">
+            <h2 class="section-title">Earlier work</h2>
+            <p class="earlier-intro">Older projects, kept here for the record.</p>
+            <ul class="earlier-list">
+                {% for project in earlier_projects %}
+                <li class="earlier-item">
+                    {% if project.url %}<a href="{{ project.url }}" class="earlier-name" target="_blank" rel="noopener">{{ project.title }}</a>{% else %}<span class="earlier-name">{{ project.title }}</span>{% endif %}
+                    {{ project.description }}
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
     </div>
 
     <footer class="footer">
